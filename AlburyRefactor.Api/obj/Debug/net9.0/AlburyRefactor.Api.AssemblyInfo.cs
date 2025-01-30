@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AlburyRefactor.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b2cdb2d233c0331b0a5a94792e65787c0bc41255")]
 [assembly: System.Reflection.AssemblyProductAttribute("AlburyRefactor.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AlburyRefactor.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
