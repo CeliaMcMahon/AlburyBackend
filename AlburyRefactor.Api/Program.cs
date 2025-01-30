@@ -1,6 +1,9 @@
 using AlburyRefactor.Api.Endpoints;
+using AlburyRefactor.Api.Options;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.Configure<CosmosOptions>(builder.Configuration.GetSection("Cosmos"));
 
 builder.Services.AddApi();
 

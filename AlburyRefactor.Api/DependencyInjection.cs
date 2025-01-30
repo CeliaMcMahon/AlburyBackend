@@ -1,14 +1,18 @@
 using Albury.Ideas;
+using AlburyRefactor.Api.Options;
 using Microsoft.Azure.Cosmos;
+using Microsoft.Extensions.Options;
 
 public static class DependencyInjection
 {
     public static IServiceCollection AddApi(this IServiceCollection services)
     {
 
-        var cosmosClient = new CosmosClient("https://albury-db.documents.azure.com:443/", "f5e7jFj5ZRbfNvJ9dGAyS47vVfjRu1t3ozYaoQRgJti1KCGogzjfm2LuZehUaqucSWO9eXrivBEvACDbaXefsw==");
-
-        services.AddSingleton(cosmosClient);
+        services.AddSingleton(provider =>
+        {
+            var options = provider.GetRequiredService<IOptions<CosmosOptions>>();
+            return new CosmosClient(options.Value.Endpoint, options.Value.PrimaryKey);
+        });
 
         services.AddMediatR(cfg =>
         {
