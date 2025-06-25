@@ -6,6 +6,6 @@ using MediatR;
 /// This query is part of the CQRS (Command Query Responsibility Segregation) pattern,
 /// separating the read operations.
 /// It implements IRequest<IEnumerable<StageResponse>> to integrate with MediatR for processing,
-/// returning a collection of StageResponse objects.
+/// returning a collection of StageResponse objects
 /// </summary>
 public record GetAllStagesQuery : IRequest<IEnumerable<StageResponse>>;
