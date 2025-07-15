@@ -20,6 +20,6 @@ public static class ClusterEndpoints
                 var result = await sender.Send(query);
                 return Results.Ok(result);
             }
-        });
+        }).RequireAuthorization();
     }
 }
