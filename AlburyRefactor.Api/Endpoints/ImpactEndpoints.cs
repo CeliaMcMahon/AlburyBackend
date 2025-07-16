@@ -18,6 +18,6 @@ public static class ImpactEndpoints
                 var result = await sender.Send(query);
                 return Results.Ok(result);
             }
-        });
+        }).RequireAuthorization();
     }
 }

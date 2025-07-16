@@ -22,26 +22,26 @@ public static class IdeaEndpoints
                 var result = await sender.Send(query);
                 return Results.Ok(result);
             }
-        });
+        }).RequireAuthorization();
 
         app.MapPost("/ideas", async (ISender sender, CreateIdeaCommand command) =>
         {
             var result = await sender.Send(command);
             return Results.Created($"/ideas/{result.Id}", result);
-        });
+        }).RequireAuthorization();
 
         app.MapPut("/ideas", async (ISender sender, UpdateIdeaCommand command) =>
         {
             var result = await sender.Send(command);
             return Results.Ok(result);
-        });
+        }).RequireAuthorization().RequireAuthorization("AdminGroup");
 
         app.MapDelete("/ideas/{id:guid}", async (ISender sender, Guid id) =>
         {
             var command = new DeleteIdeaCommand(id);
             var result = await sender.Send(command);
             return result ? Results.NoContent() : Results.NotFound();
-        });
+        }).RequireAuthorization("AdminGroup");
 
         // Voting
         app.MapPost("/ideas/{ideaId:guid}/vote", async (ISender sender, Guid ideaId, VoteOnIdeaCommand command) =>
@@ -54,7 +54,7 @@ public static class IdeaEndpoints
             }
 
             return Results.Created($"/ideas/{ideaId}/vote", result);
-        });
+        }).RequireAuthorization();
 
         // Commenting
         app.MapPost("/ideas/{ideaId:guid}/comment", async (ISender sender, Guid ideaId, CommentOnIdeaCommand command) =>
@@ -67,7 +67,7 @@ public static class IdeaEndpoints
             var result = await sender.Send(command);
 
             return Results.Created($"/ideas/{ideaId}/comment", result);
-        });
+        }).RequireAuthorization();
 
         // Approvals
         app.MapPost("/ideas/{ideaId:guid}/approval", async (ISender sender, Guid ideaId, ApprovalOfIdeaCommand command) =>
@@ -78,6 +78,6 @@ public static class IdeaEndpoints
             }
             var result = await sender.Send(command);
             return Results.Created($"/ideas/{ideaId}/approve", result);
-        });
+        }).RequireAuthorization("AdminGroup");
     }
 }
