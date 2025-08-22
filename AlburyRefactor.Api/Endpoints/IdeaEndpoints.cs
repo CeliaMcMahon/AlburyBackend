@@ -30,11 +30,16 @@ public static class IdeaEndpoints
             return Results.Created($"/ideas/{result.Id}", result);
         }).RequireAuthorization();
 
-        app.MapPut("/ideas", async (ISender sender, UpdateIdeaCommand command) =>
+        app.MapPut("/ideas/{ideaId:guid}", async (ISender sender, Guid ideaId, UpdateIdeaCommand command) =>
         {
+            if (command is null || command.IdeaId != ideaId)
+            {
+                return Results.BadRequest();
+            }
+
             var result = await sender.Send(command);
             return Results.Ok(result);
-        }).RequireAuthorization().RequireAuthorization("AdminGroup");
+        }).RequireAuthorization("AdminGroup");
 
         app.MapDelete("/ideas/{id:guid}", async (ISender sender, Guid id) =>
         {
@@ -46,13 +51,12 @@ public static class IdeaEndpoints
         // Voting
         app.MapPost("/ideas/{ideaId:guid}/vote", async (ISender sender, Guid ideaId, VoteOnIdeaCommand command) =>
         {
-            var result = await sender.Send(command);
-
             if (command is null || command.IdeaId != ideaId)
             {
                 return Results.BadRequest();
             }
 
+            var result = await sender.Send(command);
             return Results.Created($"/ideas/{ideaId}/vote", result);
         }).RequireAuthorization();
 
