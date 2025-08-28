@@ -73,6 +73,13 @@ public static class IdeaEndpoints
             return Results.Created($"/ideas/{ideaId}/comment", result);
         }).RequireAuthorization();
 
+        app.MapDelete("/ideas/{ideaId:guid}/comment/{commentId:guid}", async (ISender sender, Guid ideaId, Guid commentId) =>
+        {
+            var command = new DeleteCommentOnIdeaCommand(ideaId, commentId);
+            var result = await sender.Send(command);
+            return result ? Results.NoContent() : Results.NotFound();
+        }).RequireAuthorization("AdminGroup");
+
         // Approvals
         app.MapPost("/ideas/{ideaId:guid}/approval", async (ISender sender, Guid ideaId, ApprovalOfIdeaCommand command) =>
         {
