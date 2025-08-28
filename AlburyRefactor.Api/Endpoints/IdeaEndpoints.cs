@@ -32,7 +32,7 @@ public static class IdeaEndpoints
 
         app.MapPut("/ideas/{ideaId:guid}", async (ISender sender, Guid ideaId, UpdateIdeaCommand command) =>
         {
-            if (command is null || command.IdeaId != ideaId)
+            if (command is null || command.Id != ideaId)
             {
                 return Results.BadRequest();
             }
