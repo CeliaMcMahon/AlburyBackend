@@ -36,7 +36,7 @@ namespace Albury.Approvals
         {
             Id = Guid.NewGuid();  // New unique ID for the approval
             UserId = userId;      // User who approved the idea
-            ApprovalDate = DateOnly.FromDateTime(DateTime.UtcNow); // Current date
+            ApprovalDate = DateOnly.FromDateTime(DateTime.Now); // Current date
             IsApproved = true;    // Set the approval status to true by default
         }
 
