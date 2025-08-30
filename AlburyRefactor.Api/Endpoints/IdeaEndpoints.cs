@@ -88,7 +88,7 @@ public static class IdeaEndpoints
                 return Results.BadRequest();
             }
             var result = await sender.Send(command);
-            return Results.Created($"/ideas/{ideaId}/approve", result);
+            return Results.Created($"/ideas/{ideaId}/approval", result);
         }).RequireAuthorization("AdminGroup");
     }
 }
